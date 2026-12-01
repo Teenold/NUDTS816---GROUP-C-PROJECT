@@ -1,0 +1,47 @@
+FX DATA PROVENANCE: fx_monthly.csv
+===================================
+
+Series
+  Nigerian naira per US dollar, monthly average of observations through the period.
+  Unit: naira per 1 USD (UNIT_MULT = 0). Higher value = weaker naira.
+
+Source
+  Bank for International Settlements (BIS), Data Portal,
+  "Bilateral exchange rates" (dataflow BIS/WS_XRU), series M.NG.NGN.A
+  (FREQ = M, REF_AREA = NG, CURRENCY = NGN, COLLECTION = A).
+  Portal page: https://data.bis.org/topics/XRU
+  API query: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M.NG.NGN.A?startPeriod=2015-09&endPeriod=2026-04&format=csv
+
+Download
+  Downloaded by the project team on 1 December 2026 (CSV from the BIS Data Portal).
+  The original BIS file is not modified; fx_monthly.csv is a reformatted copy.
+
+Processing (only these steps)
+  1. Kept TIME_PERIOD and OBS_VALUE; all other BIS columns dropped
+     (all rows had OBS_STATUS = A, "normal value", and OBS_CONF = F, "free").
+  2. TIME_PERIOD (e.g. 2016-01) written as the first day of the month (2016-01-01), column "date".
+  3. OBS_VALUE written unchanged as column "ngn_per_usd".
+  No values were edited, interpolated, filled or rounded.
+
+Contents
+  128 monthly values, September 2015 to April 2026; no gaps, duplicates or missing values;
+  all values positive (minimum 196.9865, maximum 1,670.776429).
+  Period chosen to give the lagged predictor (2-month lag plus one difference) for the
+  first forecast origins and to end at the last LPG price month (April 2026).
+
+Use in this project
+  Appendix A5 of the notebook only (lagged exchange-rate regression, exploratory). The notebook reads
+  this stored copy and does not call BIS when it runs. The main evaluation does not use it.
+
+Caveats
+  BIS may revise or extend its series after the download date, so a later download can differ
+  slightly. The series has large step changes (for example 462 in 2023-05 to 611 in 2023-06, and
+  944 in 2024-01 to 1,505 in 2024-02), so the relationship with LPG prices is treated as exploratory.
+
+Terms of use
+  BIS statistics are published for public use; cite "Bank for International Settlements, BIS
+  bilateral exchange rate statistics (WS_XRU)".
+
+Files
+  fx_monthly.csv                 reformatted series used by the notebook
+  fx_monthly.PROVENANCE.txt      this note
