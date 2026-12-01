@@ -1,2 +1,40 @@
-# NUDTS816---GROUP-C-PROJECT
-Forecasting monthly LPG prices in Lagos State using NBS data, statistical and machine learning techniques, rolling-origin cross-validation, multi-horizon evaluation, and probabilistic forecasts to assess accuracy, quantify uncertainty, and support inventory planning and financial risk management.
+# Forecasting the Lagos 5 kg LPG refill price (NUTDTS 816 Group C project)
+
+**Group C:** Adeleke Ibukunoluwa (252325001) and Beecroft Oluwatobiloba (252325004)
+**Course:** NUTDTS 816 Time Series Analysis, NUTM MSc Data Science, November 2026
+
+## Problem
+How much cash should a Lagos LPG retailer budget for buying 5 kg refills over the next three months, before those months' prices are known?
+We forecast the monthly retail price of a 5 kg LPG refill in Lagos one to three months ahead, with prediction intervals, and turn the forecasts into a budget at the 75th percentile (a 3:1 cost of running short versus holding spare cash).
+
+## Data and provenance
+- `Data/lpg 5kg dataset.csv`: 124 monthly prices, January 2016 to April 2026, in naira per 5 kg refill (columns `Month / Year`, `Price (5kg)`).
+- Source: National Bureau of Statistics (NBS), *Monthly LPG (Cooking Gas) Price Watch* reports, Lagos row of the 5 kg refill table ([NBS catalogue](https://microdata.nigerianstat.gov.ng/index.php/catalog/160)). Every month was checked against its NBS report.
+- `Data/lpg_price.PROVENANCE.txt` describes the source and how the data were extracted.
+- Exchange-rate data for the exploratory model in Appendix A5: monthly average naira per US dollar from the [BIS bilateral exchange-rate dataset](https://data.bis.org/topics/XRU), downloaded by the notebook when it runs.
+- NBS and BIS data are public and are used here with attribution.
+
+## Methods (summary)
+- Models: naive (last value, the benchmark), ETS on the log price, Chronos-Bolt small (pretrained, zero-shot) and the ETS + Chronos average.
+- Hard split before any exploration: training data January 2016 to February 2024; holdout March 2024 to April 2026.
+- Evaluation: rolling origin with an expanding window, 24 origins (February 2024 to January 2026), horizons 1 to 3 months; MASE, RMSE, 80% coverage, Winkler score, pinball loss and Diebold-Mariano tests, plus a backtest of the budget decision.
+- Output: point forecasts and widened 80% ranges for May to July 2026, and monthly and 3-month budgets.
+- Appendix A of the notebook holds supporting checks: market events, ARIMA and seasonal-naive benchmarks, robustness checks, the holdout description, an exploratory exchange-rate regression and budget backtests.
+
+## How to run
+1. Open `Notebook/lpg_forecast_v9.2.ipynb` in Google Colab (File → Open notebook → GitHub, or upload the file).
+2. Runtime → Run all. The first cell installs the pinned packages; the full run takes about 5 minutes on a CPU runtime.
+3. The notebook downloads the LPG data from this repository and the exchange-rate data from BIS, so no upload is needed. Figures and tables are saved to a `results/` folder.
+
+Package versions used in our run are pinned in `requirements.txt`.
+
+## Repository contents
+| Path | What it is |
+| --- | --- |
+| `Data/` | The LPG dataset and its provenance note |
+| `Notebook/` | The analysis notebook (runs top to bottom in Colab) |
+| `requirements.txt` | Pinned package versions |
+| `LICENSE` | MIT licence for the code |
+
+## Licence
+The code is released under the MIT licence (see `LICENSE`). The data remain the property of NBS and BIS and are used with attribution.
