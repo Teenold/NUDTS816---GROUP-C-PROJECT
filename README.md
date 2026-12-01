@@ -40,3 +40,6 @@ Package versions used in our run are pinned in `requirements.txt`.
 
 ## Licence
 The code is released under the MIT licence (see `LICENSE`). The data remain the property of NBS and BIS and are used with attribution.
+
+## Colab link to notebook
+https://colab.research.google.com/github/Teenold/NUDTS816---GROUP-C-PROJECT/blob/main/notebook/ng_lpg_forecast.ipynb
