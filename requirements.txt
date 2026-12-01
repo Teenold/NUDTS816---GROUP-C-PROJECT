@@ -1,0 +1,9 @@
+# Package versions from our Colab run (Python 3.13). The notebook's first cell installs the two pinned forecasting packages.
+statsforecast==2.1.1
+chronos-forecasting==2.3.2
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+statsmodels==0.15.0
+torch==2.14.1
+matplotlib==3.10.0
