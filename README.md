@@ -24,7 +24,7 @@ We forecast the monthly retail price of a 5 kg LPG refill in Lagos one to three 
 - Appendix A of the notebook holds supporting checks: market events, ARIMA and seasonal-naive benchmarks, robustness checks, the holdout description, an exploratory exchange-rate regression and budget backtests.
 
 ## How to run
-1. Open `Notebook/ng_lpg_forecast.ipynb` in Google Colab (File → Open notebook → GitHub, or upload the file).
+1. Open `notebook/ng_lpg_forecast.ipynb` in Google Colab (File → Open notebook → GitHub, or upload the file).
 2. Runtime → Run all. The first cell installs the pinned packages; the full run takes about 5 minutes on a CPU runtime.
 3. The notebook reads both datasets (LPG prices and the stored BIS exchange-rate snapshot) from this repository, so no upload is needed and no external site is contacted. Figures and tables are saved to a `results/` folder.
 
