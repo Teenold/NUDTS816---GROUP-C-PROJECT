@@ -36,5 +36,5 @@ Package versions used in our run are pinned in `requirements.txt`.
 | `requirements.txt` | Pinned package versions |
 | `LICENSE` | MIT licence for the code |
 
-## Licence
-The code is released under the MIT licence (see `LICENSE`). The data remain the property of NBS and BIS and are used with attribution.
+## License
+The code is released under the MIT license (see `LICENSE`). The data remain the property of NBS and BIS and are used with attribution.
